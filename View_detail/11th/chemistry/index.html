@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Modal with Dropdown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .course-card {
+      background: #fff;
+      width: 500px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .course-header {
+      background: #f9f9f9;
+      padding: 15px;
+      text-align: center;
+      border-bottom: 2px solid #e74c3c;
+      position: relative;
+    }
+
+    .course-header h2 {
+      margin: 0;
+      color: #333;
+    }
+
+    /* Dropdown Button */
+    .dropdown-container {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .dropbtn {
+      background-color: #007BFF;
+      color: white;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .dropbtn:hover {
+      background-color: #0056b3;
+    }
+
+    /* Dropdown Menu */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: #fff;
+      min-width: 160px;
+      box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 10px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .show {
+      display: block;
+    }
+
+    /* Nested Dropdown (submenu) */
+    .submenu {
+      position: relative;
+    }
+
+    .submenu-content {
+      display: none;
+      position: absolute;
+      left: -160px;
+      top: 0;
+      background-color: #fff;
+      min-width: 160px;
+      box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .submenu:hover .submenu-content {
+      display: block;
+    }
+
+    .course-schedule-fee {
+      display: flex;
+      justify-content: space-between;
+      background: #e74c3c;
+      color: white;
+      padding: 10px 15px;
+      font-weight: bold;
+    }
+
+    .course-schedule-fee span {
+      font-size: 16px;
+    }
+
+    .fee del {
+      color: #ffcccc;
+      margin-right: 5px;
+    }
+
+    .course-body {
+      padding: 20px;
+      color: #444;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .course-body ul {
+      margin: 15px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .course-body ul li {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .course-body ul li::before {
+      content: "✔";
+      color: #e74c3c;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Enroll Now button */
+    .enroll-section {
+      text-align: center;
+      /* margin-top: 30px; */
+      margin-bottom: 30px;
+    }
+
+    .enroll-btn {
+      background: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .enroll-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="course-card">
+    <div class="course-header">
+      <h2>Class 11<br>Chemistry<br>completed 1-month course</h2>
+
+      <!-- Dropdown Button Top-Right -->
+      <div class="dropdown-container">
+        <button onclick="toggleDropdown()" class="dropbtn">Topics ▾</button>
+        <div id="myDropdown" class="dropdown-content">
+           <div class="submenu">
+            <a href="#">October ▸</a>
+            <div class="submenu-content">
+              <a href="#">Mole Concept</a>
+              <a href="#">Atomic Structure</a>
+              <a href="#">Periodic Table</a>
+              <a href="#">Bonding</a>
+              <a href="#">States of Matter</a>
+              <a href="#">Thermodynamics</a>
+              <a href="#">Equilibrium</a>
+              <a href="#">Redox</a>
+              <a href="#">Electrochemistry</a>
+              <a href="#">Chemical Kinetics</a>
+            </div>
+          </div>
+           <!-- <div class="submenu">
+            <a href="#">October ▸</a>
+            <div class="submenu-content">
+              <a href="#">Kinematics</a>
+              <a href="#">Laws of Motion</a>
+              <a href="#">Work, Energy & Power</a>
+              <a href="#">Rotational Motion</a>
+              <a href="#">Gravitation</a>
+              <a href="#">Oscillations</a>
+              <a href="#">Waves</a>
+              <a href="#">Thermodynamics</a>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="course-schedule-fee">
+      <span>Wednesday-Friday<br>5.10 pm - 6.10 pm</span>
+      <span class="fee"><del>₹25000</del> ₹18000</span>
+    </div>
+    <div class="course-body">
+      <h3>About the Class</h3>
+      <p>
+        LIVE Chemistry classes for IIT JEE Foundation will help the student in building 
+        a strong foundation in Physics and Chemistry. 
+      </p>
+      <p>
+        This course is for hard-working students who want to excel at school and crack exams like IIT JEE.
+      </p>
+      <ul>
+        <li>2 hours of LIVE Online Classes by Expert Teachers</li>
+        <li>2 hours of Online Homework Assignments</li>
+        <li>Doubt Clearing Support During LIVE Class</li>
+        <li>Access to Parent App to Monitor Performance</li>
+        <li>Peer Support Groups</li>
+      </ul>
+    </div>
+
+    <!-- Enroll Button Section -->
+  <div class="enroll-section">
+    <button class="enroll-btn">Enroll Now</button>
+  </div>
+  </div>
+
+  
+
+  <script>
+    function toggleDropdown() {
+      document.getElementById("myDropdown").classList.toggle("show");
+    }
+
+    // Close the dropdown if clicked outside
+    window.onclick = function(event) {
+      if (!event.target.matches('.dropbtn')) {
+        var dropdowns = document.getElementsByClassName("dropdown-content");
+        for (var i = 0; i < dropdowns.length; i++) {
+          var openDropdown = dropdowns[i];
+          if (openDropdown.classList.contains('show')) {
+            openDropdown.classList.remove('show');
+          }
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>

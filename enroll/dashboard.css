@@ -1,0 +1,8 @@
+body {font-family:'Segoe UI', Tahoma, Geneva, Verdana,sans-serif; background:#f5f6fa; margin:0; padding:0;}
+.dashboard-container {max-width:500px;margin:50px auto;padding:30px;background:#fff;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);text-align:center;}
+h2#welcome {color:#2c3e50;margin-bottom:20px;}
+.profile-pic {width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;}
+#studentInfo p {font-size:16px;color:#555;margin:8px 0;}
+.logout-btn {margin-top:20px;padding:10px 20px;background:#e74c3c;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:16px;transition:0.3s;}
+.logout-btn:hover {background:#c0392b;}
+@media(max-width:480px){.dashboard-container{width:90%;padding:20px}.profile-pic{width:100px;height:100px;}}

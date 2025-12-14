@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS Enrollment</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+</head>
+<body>
+<div class="enroll-container">
+  <h2>Student Enrollment</h2>
+  <form id="enrollForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="mobile" placeholder="Mobile Number" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <select id="course" required>
+      <option value="">Choose Your Courses </option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Mathematics">Mathematics</option>
+      <option value="Biology">Biology</option>
+    </select>
+    <button type="submit">Enroll Now</button>
+  </form>
+  <hr>
+  <!-- <button id="googleSignIn">Sign Up with Google</button> -->
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBNVG9xW4l_ajPRlJxwqbbVBVQd_s-H2tI",
+  authDomain: "learning-management-syst-894a9.firebaseapp.com",
+  databaseURL: "https://learning-management-syst-894a9-default-rtdb.firebaseio.com/",
+  projectId: "learning-management-syst-894a9",
+  storageBucket: "learning-management-syst-894a9.firebasestorage.app",
+  messagingSenderId: "400783678373",
+  appId: "1:400783678373:web:daf3a273e3b2efb653664c",
+  measurementId: "G-3H9RRFX4J9"
+};
+
+firebase.initializeApp(firebaseConfig);
+const analytics = firebase.analytics();
+const auth = firebase.auth();
+const database = firebase.database();
+
+// Email/Password Signup (Database में सिर्फ़ name, mobile, email, course सेव होगा)
+document.getElementById('enrollForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const mobile = document.getElementById('mobile').value;
+  const email = document.getElementById('email').value;
+  const course = document.getElementById('course').value;
+
+  if(name && mobile && email && course){
+    // सिर्फ database में सेव करेंगे
+    const newRef = database.ref('Student Enrollment').push();
+    newRef.set({
+      name:name,
+      mobile:mobile,
+      email:email,
+      course:course
+    }).then(()=>{
+      alert('Enrollment successful!');
+      window.location='success.html';
+    }).catch(error=> alert(error.message));
+  }
+});
+
+// Google Sign-In
+document.getElementById('googleSignIn').addEventListener('click', ()=>{
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider)
+    .then(result=>{
+      const user = result.user;
+      const newRef = database.ref('Student Enrollment').push();
+      newRef.set({
+        name:user.displayName,
+        mobile:"Not Provided",
+        email:user.email,
+        course:"Not Selected"
+      });
+      window.location='success.html';
+    }).catch(error=> alert(error.message));
+});
+</script>
+</body>
+</html>

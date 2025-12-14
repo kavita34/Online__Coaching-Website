@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Science Hub</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.container{background:#fff;padding:30px;border-radius:10px;box-shadow:0px 0px 10px #aaa;width:360px;max-width:95%}
+h2{text-align:center;margin-bottom:16px}
+input{width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc;box-sizing:border-box}
+button{width:100%;padding:12px;background:#28a745;color:white;border:none;border-radius:6px;cursor:pointer;margin-top:10px;font-weight:600}
+button:hover{background:#1e7e34}
+.error{color:#c53030;margin:8px 0;font-size:14px}
+.small{font-size:13px;color:#555;margin-top:10px;text-align:center}
+.link{color:#007bff;text-decoration:none}
+.link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Login — Science Hub</h2>
+
+  <input type="email" id="email" placeholder="Email" autocomplete="username" />
+  <input type="password" id="password" placeholder="Password" autocomplete="current-password" />
+  <div class="error" id="errorMsg"></div>
+  <button id="loginBtn">Login</button>
+
+  <p class="small">Not registered? <a class="link" href="register.html">Create an account</a></p>
+</div>
+
+<script type="module">
+/* ===== Firebase v10 modular (CDN) ===== */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-auth.js";
+import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-database.js";
+
+/* ===== Replace with your Firebase config (already set if using same project) ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBNVG9xW4l_ajPRlJxwqbbVBVQd_s-H2tI",
+  authDomain: "learning-management-syst-894a9.firebaseapp.com",
+  databaseURL: "https://learning-management-syst-894a9-default-rtdb.firebaseio.com",
+  projectId: "learning-management-syst-894a9",
+  storageBucket: "learning-management-syst-894a9.appspot.com",
+  messagingSenderId: "400783678373",
+  appId: "1:400783678373:web:daf3a273e3b2efb653664c"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const adminEmail = "admin@123";
+const adminPassword = "123456";
+const adminRedirect = "./Admin/index.html"; // change if different
+const userRedirect = "./User/dashboard.html"; // change if different
+
+const loginBtn = document.getElementById("loginBtn");
+const errorMsg = document.getElementById("errorMsg");
+
+loginBtn.addEventListener("click", loginUser);
+document.addEventListener("keydown", (e)=>{ if(e.key === "Enter") loginUser(); });
+
+async function loginUser(){
+  errorMsg.textContent = "";
+  const email = (document.getElementById("email").value || "").trim();
+  const password = (document.getElementById("password").value || "").trim();
+
+  if(!email || !password){
+    errorMsg.textContent = "Email aur Password dono chahiye.";
+    return;
+  }
+
+  // === Admin quick-check (client-side) ===
+  if(email === adminEmail && password === adminPassword){
+    // Optional: clear any existing user localStorage to avoid conflicts
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userContact");
+    localStorage.setItem("isAdmin", "true"); // optional flag
+    // Redirect to admin dashboard
+    window.location.href = adminRedirect;
+    return;
+  }
+
+  // === Normal user: authenticate with Firebase Auth ===
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const uid = userCredential.user.uid;
+
+    // Fetch profile from Realtime Database at User_Registration/{uid}
+    const dbRef = ref(db);
+    const snap = await get(child(dbRef, `User_Registration/${uid}`));
+
+    if(snap.exists()){
+      const data = snap.val();
+      // store in localStorage so user stays logged in across tabs/refresh/host
+      localStorage.setItem("userName", data.name || "");
+      localStorage.setItem("userEmail", data.email || email);
+      localStorage.setItem("userContact", data.contact || "");
+      localStorage.setItem("uid", uid);
+
+      // Remove admin flag if present
+      localStorage.removeItem("isAdmin");
+
+      // Redirect to user dashboard
+      window.location.href = userRedirect;
+    } else {
+      errorMsg.textContent = "User profile DB me nahi mila. Support se contact karein.";
+      // optional: sign out from auth
+    }
+  } catch(err){
+    console.error("Login error:", err);
+    // Friendly messages for common errors
+    if(err.code === "auth/user-not-found" || err.code === "auth/wrong-password"){
+      errorMsg.textContent = "Invalid email ya password.";
+    } else if(err.code === "auth/invalid-email"){
+      errorMsg.textContent = "Email format sahi nahi hai.";
+    } else {
+      errorMsg.textContent = err.message || "Login me error aaya.";
+    }
+  }
+}
+</script>
+
+</body>
+</html>

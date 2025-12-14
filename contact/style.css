@@ -1,0 +1,224 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+
+/* navbar */
+/* --------------------------------------------------------Navbar------------------------------------------------- */
+.navbar {
+  display: flex;
+  position: sticky;
+  top: 0px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: #14202b;
+  color: white;
+}
+ 
+
+.navbar .logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.btn {
+  background: #e67e22;
+  padding: 8px 16px;
+  border-radius: 5px;
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.menu-icon,
+.close-icon {
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: none;
+}
+
+/* ----Responsive for Mobile ---- */
+ @media (max-width: 768px) {
+  nav ul {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 200px;
+    height: 100%;
+    background: #2c3e50;
+    flex-direction: column;
+    align-items: start;
+    padding: 60px 20px;
+    transition: 0.3s;
+  }
+
+  nav ul li {
+    margin: 20px 0;
+  }
+
+  .menu-icon {
+    display: block;
+    margin-left: 15px;
+  }
+
+  .close-icon {
+    display: block;
+    margin-bottom: 30px;
+  }
+
+  /* Sirf Login button hi navbar me dikhe */
+  nav ul {
+    gap: 0;
+  }
+}
+
+
+/* --------------------------------------------------------------contact----------------------------------------- */
+
+.contact {
+    padding: 60px 40px;
+    background-color: #f4f6fb;
+}
+
+.container {
+    display: flex;
+    gap: 90px;
+    max-width: 1500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.contact-form-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 15px 15px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group label {
+    position: absolute;
+    top: 100%;
+    left: 15px;
+    color: #aaa;
+    transform: translateY(-50%);
+    transition: 0.3s;
+    pointer-events: none;
+    background: #f4f6fb;
+    padding: 0 5px;
+}
+
+.form-group input:focus+label,
+.form-group input:not(:placeholder-shown)+label,
+.form-group textarea:focus+label,
+.form-group textarea:not(:placeholder-shown)+label {
+    top: -10px;
+    font-size: 0.85rem;
+    color: #ff6b6b;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ff6b6b;
+}
+
+.btn.submit {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #ff6b6b;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn.submit:hover {
+    background: #ff3b3b;
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+    .container {
+        flex-direction: column;
+    }
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    margin-top: 91px;
+    text-align: center;
+    background: #2c3e50;
+    color: white;
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Physics Live Class</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    h2,
+    h3 {
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    .video-card {
+      margin-bottom: 20px;
+      position: relative;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: red;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: #cc0000;
+    }
+
+    iframe,
+    video {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Add Physics Live Class</h2>
+
+    <label>Title</label>
+    <input type="text" id="title" placeholder="Class Title">
+
+    <label>Description</label>
+    <input type="text" id="description" placeholder="Short Description">
+
+    <label>Zoom Meeting Link</label>
+    <input type="text" id="zoomLink" placeholder="https://zoom.us/...">
+
+    <label>Meeting ID</label>
+    <input type="text" id="meetingId" placeholder="Enter Meeting ID">
+
+    <label>Passcode</label>
+    <input type="text" id="passcode" placeholder="Enter Passcode">
+
+    <label>Scheduled Time</label>
+    <input type="datetime-local" id="scheduledTime">
+
+    <button id="addClass">Add Live Class</button>
+
+    <hr>
+    <h2>Upload Recording (After Class)</h2>
+    <label>Video URL (MP4 or YouTube)</label>
+    <input type="text" id="recordingURL" placeholder="https://example.com/video.mp4 or YouTube link">
+    <label>Title / Class Name</label>
+    <input type="text" id="recordingTitle" placeholder="Recording Title">
+    <button id="uploadRecording">Save Recording</button>
+
+    <h3>Recorded Videos</h3>
+    <div id="recordedVideos"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-database.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBNVG9xW4l_ajPRlJxwqbbVBVQd_s-H2tI",
+      authDomain: "learning-management-syst-894a9.firebaseapp.com",
+      databaseURL: "https://learning-management-syst-894a9-default-rtdb.firebaseio.com",
+      projectId: "learning-management-syst-894a9",
+      storageBucket: "learning-management-syst-894a9.appspot.com",
+      messagingSenderId: "400783678373",
+      appId: "1:400783678373:web:daf3a273e3b2efb653664c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Add Live Class
+    document.getElementById("addClass").onclick = async () => {
+      const title = document.getElementById("title").value.trim();
+      const desc = document.getElementById("description").value.trim();
+      const zoomLink = document.getElementById("zoomLink").value.trim();
+      const meetingId = document.getElementById("meetingId").value.trim();
+      const passcode = document.getElementById("passcode").value.trim();
+      const time = document.getElementById("scheduledTime").value;
+
+      if (!title || !zoomLink) { alert("Title & Zoom Link required!"); return; }
+
+      const liveRef = ref(db, "Physics/LiveClasses");
+      const newClassRef = push(liveRef);
+      await set(newClassRef, {
+        title,
+        desc,
+        zoomLink,
+        zoomId: meetingId,
+        zoomPassword: passcode,
+        time
+      });
+
+      alert("✅ Live Class added successfully!");
+      document.getElementById("title").value = "";
+      document.getElementById("description").value = "";
+      document.getElementById("zoomLink").value = "";
+      document.getElementById("meetingId").value = "";
+      document.getElementById("passcode").value = "";
+      document.getElementById("scheduledTime").value = "";
+    };
+
+    // Upload Recording via URL
+    document.getElementById("uploadRecording").onclick = async () => {
+      const videoURL = document.getElementById("recordingURL").value.trim();
+      const title = document.getElementById("recordingTitle").value.trim();
+
+      if (!videoURL || !title) {
+        alert("Enter video URL & title");
+        return;
+      }
+
+      try {
+        const recRef = ref(db, "Physics/Recordings");
+        const newRecRef = push(recRef);
+        await set(newRecRef, {
+          title,
+          videoURL,
+          uploadedAt: new Date().toISOString()
+        });
+
+        alert("🎥 Recording saved successfully!");
+        document.getElementById("recordingURL").value = "";
+        document.getElementById("recordingTitle").value = "";
+      } catch (err) {
+        console.error(err);
+        alert("❌ Saving failed. Check console.");
+      }
+    };
+
+    // Display Recorded Videos with Delete Option
+    const recordedVideosDiv = document.getElementById("recordedVideos");
+    const recRef = ref(db, "Physics/Recordings");
+
+    onValue(recRef, (snapshot) => {
+      recordedVideosDiv.innerHTML = ""; // Clear previous
+      snapshot.forEach((childSnap) => {
+        const key = childSnap.key;
+        const data = childSnap.val();
+
+        const videoCard = document.createElement("div");
+        videoCard.className = "video-card";
+
+        // Determine if YouTube URL or direct MP4
+        let content = `<h4>${data.title}</h4><button class="delete-btn">X</button>`;
+        if (data.videoURL.includes("youtube.com") || data.videoURL.includes("youtu.be")) {
+          let videoID = "";
+          if (data.videoURL.includes("watch?v=")) {
+            videoID = data.videoURL.split("watch?v=")[1].split("&")[0];
+          } else if (data.videoURL.includes("youtu.be/")) {
+            videoID = data.videoURL.split("youtu.be/")[1].split("?")[0];
+          }
+          content += `<iframe width="100%" height="315" src="https://www.youtube.com/embed/${videoID}" frameborder="0" allowfullscreen></iframe>`;
+        } else {
+          content += `<video width="100%" controls>
+                    <source src="${data.videoURL}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>`;
+        }
+
+        videoCard.innerHTML = content;
+
+        // Delete functionality
+        videoCard.querySelector(".delete-btn").onclick = async () => {
+          if (confirm("Are you sure you want to delete this video?")) {
+            await remove(ref(db, "Physics/Recordings/" + key));
+            alert("🗑 Video deleted successfully!");
+          }
+        };
+
+        recordedVideosDiv.appendChild(videoCard);
+      });
+    });
+  </script>
+</body>
+
+</html>

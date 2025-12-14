@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Science Hub</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.container{background:#fff;padding:30px;border-radius:10px;box-shadow:0px 0px 10px #aaa;width:350px}
+h2{text-align:center;margin-bottom:20px}
+input{width:100%;padding:10px;margin:8px 0;border-radius:5px;border:1px solid #ccc}
+button{width:100%;padding:10px;background:#007bff;color:white;border:none;border-radius:5px;cursor:pointer;margin-top:10px}
+button:hover{background:#0056b3}
+.error{color:red;margin:5px 0}
+p{text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Register</h2>
+  <input type="text" id="name" placeholder="Full Name" />
+  <input type="email" id="email" placeholder="Email" />
+  <input type="text" id="contact" placeholder="Contact Number" />
+  <input type="password" id="password" placeholder="Password" />
+  <button onclick="registerUser()">Register</button>
+  <p class="error" id="errorMsg"></p>
+  <p>Already registered? <a href="login.html">Login</a></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-database.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBNVG9xW4l_ajPRlJxwqbbVBVQd_s-H2tI",
+  authDomain: "learning-management-syst-894a9.firebaseapp.com",
+  databaseURL: "https://learning-management-syst-894a9-default-rtdb.firebaseio.com",
+  projectId: "learning-management-syst-894a9",
+  storageBucket: "learning-management-syst-894a9.appspot.com",
+  messagingSenderId: "400783678373",
+  appId: "1:400783678373:web:daf3a273e3b2efb653664c"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+window.registerUser = async function() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const errorMsg = document.getElementById("errorMsg");
+
+  if(!name || !email || !contact || !password){
+    errorMsg.textContent = "All fields are required!";
+    return;
+  }
+
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const uid = userCredential.user.uid;
+    await set(ref(db, 'User_Registration/' + uid), {
+      name, email, contact
+    });
+    alert("Registration Successful!");
+    window.location.href = "login.html";
+  } catch(error) {
+    console.error(error);
+    errorMsg.textContent = error.message;
+  }
+}
+</script>
+
+</body>
+</html>

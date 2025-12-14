@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Physics</title>
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#0f1724;
+  color:#e6eef8;
+  padding:20px;
+}
+.container{max-width:900px;margin:auto;}
+h1,h2{color:#fff;}
+.live-list, .recording-list{margin-top:20px;}
+.item{
+  background:rgba(255,255,255,0.05);
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:8px;
+  line-height:1.6;
+  position:relative; /* X button ke liye relative */
+}
+.item a{
+  color:#58a6ff;
+  text-decoration:none;
+}
+.item a:hover{text-decoration:underline;}
+.zoom-info{
+  background:rgba(255,255,255,0.08);
+  padding:8px;
+  border-radius:6px;
+  margin-top:5px;
+}
+/* X button style */
+.delete-x{
+  position:absolute;
+  top:5px;
+  right:10px;
+  cursor:pointer;
+  color:red;
+  font-weight:bold;
+  font-size:18px;
+}
+.delete-x:hover{
+  color:#ff6666;
+}
+video, iframe{
+  max-width:100%;
+  border-radius:6px;
+  margin-top:8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Physics Live Classes & Recordings</h1>
+
+  <h2>Upcoming / Ongoing Live Classes</h2>
+  <div class="live-list" id="liveClasses">Loading...</div>
+
+  <h2>Recordings</h2>
+  <div class="recording-list" id="recordings">Loading...</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+import { getDatabase, ref, get, remove, onValue } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBNVG9xW4l_ajPRlJxwqbbVBVQd_s-H2tI",
+  authDomain: "learning-management-syst-894a9.firebaseapp.com",
+  databaseURL: "https://learning-management-syst-894a9-default-rtdb.firebaseio.com",
+  projectId: "learning-management-syst-894a9",
+  storageBucket: "learning-management-syst-894a9.appspot.com",
+  messagingSenderId: "400783678373",
+  appId: "1:400783678373:web:daf3a273e3b2efb653664c",
+  measurementId: "G-3H9RRFX4J9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Load Live Classes with delete "X"
+async function loadLiveClasses(){
+  const snapshot = await get(ref(db, "Physics/LiveClasses"));
+  const container = document.getElementById("liveClasses");
+  container.innerHTML = "";
+  if(snapshot.exists()){
+    const data = snapshot.val();
+    for(let key in data){
+      const cls = data[key];
+      const div = document.createElement("div");
+      div.classList.add("item");
+      div.setAttribute("data-key", key);
+      div.innerHTML = `
+        <strong>${cls.title}</strong> - ${cls.desc || ''} <br>
+        Scheduled: ${cls.time}<br>
+        <a href="${cls.zoomLink}" target="_blank">🔗 Join Zoom Class</a>
+        <div class="zoom-info">
+          <strong>Meeting ID:</strong> ${cls.zoomId || 'Not Provided'}<br>
+          <strong>Password:</strong> ${cls.zoomPassword || 'Not Provided'}
+        </div>
+        <span class="delete-x">X</span>
+      `;
+      container.appendChild(div);
+
+      // Delete X button click
+      div.querySelector(".delete-x").addEventListener("click", async (e)=>{
+        e.stopPropagation();
+        const key = div.getAttribute("data-key");
+        if(confirm("Are you sure you want to delete this class?")){
+          await remove(ref(db, `Physics/LiveClasses/${key}`));
+          div.remove();
+        }
+      });
+    }
+  } else {
+    container.innerHTML = "No live classes yet.";
+  }
+}
+
+// Load Recordings from Firebase with delete "X"
+function loadRecordings(){
+  const recRef = ref(db, "Physics/Recordings");
+  const container = document.getElementById("recordings");
+
+  // Use onValue to auto update whenever admin adds
+  onValue(recRef, (snapshot)=>{
+    container.innerHTML = "";
+    if(snapshot.exists()){
+      const data = snapshot.val();
+      for(let key in data){
+        const rec = data[key];
+        const div = document.createElement("div");
+        div.classList.add("item");
+
+        let content = `<strong>${rec.title}</strong> <span class="delete-x">X</span><br>`;
+
+        // Check if YouTube link or MP4
+        if(rec.videoURL.includes("youtube.com") || rec.videoURL.includes("youtu.be")){
+          let videoID = "";
+          if(rec.videoURL.includes("watch?v=")){
+            videoID = rec.videoURL.split("watch?v=")[1].split("&")[0];
+          } else if(rec.videoURL.includes("youtu.be/")){
+            videoID = rec.videoURL.split("youtu.be/")[1].split("?")[0];
+          }
+          content += `<iframe width="100%" height="315" src="https://www.youtube.com/embed/${videoID}" frameborder="0" allowfullscreen></iframe>`;
+        } else {
+          content += `<video src="${rec.videoURL}" controls></video>`;
+        }
+
+        div.innerHTML = content;
+        container.appendChild(div);
+
+        // Delete functionality
+        div.querySelector(".delete-x").addEventListener("click", async (e)=>{
+          e.stopPropagation();
+          if(confirm("Are you sure you want to delete this recording?")){
+            await remove(ref(db, `Physics/Recordings/${key}`));
+            div.remove();
+          }
+        });
+      }
+    } else {
+      container.innerHTML = "No recordings yet.";
+    }
+  });
+}
+
+loadLiveClasses();
+loadRecordings();
+</script>
+</body>
+</html>

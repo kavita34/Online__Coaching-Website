@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — Science Hub</title>
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --sidebar: #4e73df;
+            --card: #ffffff;
+            --glass: rgba(0, 0, 0, 0.05);
+            --glass-2: rgba(0, 0, 0, 0.02);
+            --accent-phy: #58a6ff;
+            --accent-che: #ffb86b;
+            --accent-bio: #7ee787;
+            --muted: #555555;
+            --radius: 14px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: #222;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: var(--sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .sidebar button {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            padding: 12px 10px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .sidebar button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main content */
+        .main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-phy), var(--accent-bio));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        header h1 {
+            font-size: 22px;
+            color: #333;
+        }
+
+        /* User info */
+        .user-info {
+            background: #fff;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            border: 1px solid var(--glass);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-info h3,
+        .user-info p {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        /* Subjects Grid */
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .subject {
+            background: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--glass);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .subject:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .subject .top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .phy .icon {
+            background: linear-gradient(135deg, var(--accent-phy), #2b6fd6);
+        }
+
+        .che .icon {
+            background: linear-gradient(135deg, var(--accent-che), #ff9a3b);
+        }
+
+        .bio .icon {
+            background: linear-gradient(135deg, var(--accent-bio), #37d86a);
+        }
+
+        .subject h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .subject p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .cta {
+            background: var(--glass-2);
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 90px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media(max-width:768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>Science Hub</h2>
+        <button onclick="home()">Home</button>
+        <button onclick="alert('Resources clicked')">Resources</button>
+        <button onclick="alert('Quizzes clicked')">Quizzes</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="main">
+        <header>
+            <div class="brand">
+                <div class="logo">S</div>
+                <h1>Student Dashboard</h1>
+            </div>
+        </header>
+
+        <div class="user-info">
+            <h3>Welcome, <span id="userName">Loading...</span></h3>
+            <p>Email: <span id="userEmail"></span></p>
+            <p>Contact: <span id="userContact"></span></p>
+        </div>
+
+        <h1 style="text-align: center;">Live Class</h1>
+
+        <section class="subjects">
+            <div class="subject phy">
+                <div class="top">
+                    <div class="icon">P</div>
+                    <div>
+                        <h3>Physics</h3>
+                        <p>Motion, Forces, Electricity.</p>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <small style="color:var(--muted)">Class 11–12</small>
+                    <a style="text-align: center;" href="physics-liveClss.html"><button class="cta">Open →</button></a>
+                </div>
+            </div>
+
+            <div class="subject che">
+                <div class="top">
+                    <div class="icon">C</div>
+                    <div>
+                        <h3>Chemistry</h3>
+                        <p>Bonding, Reactions, Stoichiometry.</p>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <small style="color:var(--muted)">Class 11–12</small>
+                    <a style="text-align: center;" href="chem-liveClass.html"><button class="cta">Open →</button></a>
+                </div>
+            </div>
+
+            <div class="subject bio">
+                <div class="top">
+                    <div class="icon">B</div>
+                    <div>
+                        <h3>Biology</h3>
+                        <p>Cell biology, Genetics, Ecology.</p>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <small style="color:var(--muted)">Class 11–12</small>
+                    <a style="text-align: center;" href="bio-liveClass.html"><button class="cta">Open →</button></a>
+                </div>
+            </div>
+
+            <div class="subject bio">
+                <div class="top">
+                    <div class="icon">B</div>
+                    <div>
+                        <h3>Mathematics</h3>
+                        <p>Cell biology, Genetics, Ecology.</p>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <small style="color:var(--muted)">Class 11–12</small>
+                    <a style="text-align: center;" href="math-liveClass.html"><button class="cta">Open →</button></a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="channel" style="margin-top: 30px; text-align: center; ">
+            <h2 style="color: #262e47;">Visit our YouTube channel</h2>
+            <p style="margin-top: 10px;">
+                For more information about our classes, you can visit our YouTube channel —
+                <a href="https://www.youtube.com/@shyamtheworldofphysicsstwp" target="_blank"
+                    style="color: blue; text-decoration: underline;">Click here</a>.
+            </p>
+        </section>
+
+
+        <footer>Built with ♥ for curious minds</footer>
+
+
+
+    </div>
+
+    <script>
+        // ✅ Load user info from localStorage for auto-login
+        const name = localStorage.getItem("userName");
+        const email = localStorage.getItem("userEmail");
+        const contact = localStorage.getItem("userContact");
+
+        if (!name || !email) {
+            window.location.href = "../login.html";
+        } else {
+            document.getElementById("userName").textContent = name;
+            document.getElementById("userEmail").textContent = email;
+            document.getElementById("userContact").textContent = contact;
+        }
+
+        function openSubject(sub) {
+            alert(sub + " — opening soon!");
+        }
+
+        function home() {
+            alert("Already on Dashboard 🏠");
+        }
+
+        function logout() {
+            localStorage.clear();
+            alert("Logged out successfully!");
+            window.location.href = "../login.html";
+        }
+    </script>
+</body>
+
+</html>

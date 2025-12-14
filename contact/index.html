@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMS | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ----------------------------------------------Navbar--------------------------------------- -->
+  <header class="navbar">
+    <div class="logo">MyLMS</div>
+    <nav>
+      <!-- Side Menu -->
+      <ul id="sidemenu">
+        <!-- <img src="image/close.png" class="close-icon" onclick="closemenu()"> -->
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../courses/index.html">Courses</a></li>
+        <li><a href="../about/index.html">About</a></li>
+        <li><a href="../SIP/index.html">SIP</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <!-- Always Visible Login -->
+      <!-- <a href="login.html" class="btn login-btn">Login</a> -->
+
+      <!-- Burger Menu -->
+      <!-- <img src="image/burger-menu.png" class="menu-icon" onclick="openmenu()"> -->
+    </nav>
+  </header>
+
+  <!-- ---------------------------------------------contact information-------------------------------------------- -->
+  <section class="contact">
+    <div class="container">
+      <div class="contact-info">
+        <h2>Contact Our Support Team</h2>
+        <p>
+          We are here to help you with any questions regarding your courses, enrollment,
+          or technical issues. Reach out to us and our team will respond within 24 hours.
+        </p>
+        <p>
+          <strong>Why Contact Us?</strong><br>
+          Our LMS support team ensures that your learning experience is smooth and hassle-free.
+          Whether it's about course content, accessing materials, or payment queries,
+          we provide quick and professional assistance.
+        </p>
+        <p>
+          Fill out the form and let us know your concern. We value your feedback and strive
+          to improve our services continuously.
+        </p>
+      </div>
+
+      <div class="contact-form-container">
+        <form class="contact-form">
+          <div class="form-group">
+            <input type="text" id="name" name="Name" placeholder="Enter Your Name" required>
+            <label for="name">Full Name</label>
+          </div>
+
+          <div class="form-group">
+            <input type="email" id="email" name="Email" placeholder="Enter Email ID" required>
+            <label for="email">Email Address</label>
+          </div>
+
+          <div class="form-group">
+            <input type="tel" id="phone" name="Phone" placeholder="Enter Mobile Number" pattern="[0-9]{10}" required>
+            <label for="phone">Mobile Number</label>
+          </div>
+
+          <div class="form-group">
+            <textarea id="message" name="Message" rows="5" placeholder="Enter Your Message" required></textarea>
+            <label for="message">Your Message</label>
+          </div>
+
+          <button type="submit" class="btn submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- footer -->
+  <footer>
+    <p>&copy; 2025 MyLMS. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelector(".contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !phone || !message) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      // 👇 Replace this with your own Google Apps Script URL
+      const scriptURL = "https://script.google.com/macros/s/AKfycbyNfRZxKZInYmV3tKtLpPPgu-uCQFZe8Qvo5pUHPv_7wX06AFgd1cuT7CQyCW_7x86v/exec";
+
+      // JSONP approach
+      const params = new URLSearchParams({
+        name, email, phone, message, callback: "handleResponse"
+      });
+
+      const script = document.createElement("script");
+      script.src = scriptURL + "?" + params.toString();
+      document.body.appendChild(script);
+
+      // Remove script tag after execution
+      script.onload = () => document.body.removeChild(script);
+    });
+
+    // JSONP callback function
+    function handleResponse(data) {
+      if (data.result === "success") {
+        alert("✅ Message sent successfully!");
+        document.querySelector(".contact-form").reset();
+      } else {
+        alert("❌ Failed to send message. " + (data.error || ""));
+      }
+    }
+  </script>
+
+</body>
+
+</html>
