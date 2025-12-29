@@ -81,6 +81,16 @@ EDUPS follows a client-server architecture where:
 
 ---
 
+## 📚 What I Learned
+- REST API development
+- Spring Boot architecture
+- GitHub version control
+
+## ⭐ Highlights
+- Clean UI
+- Secure authentication
+- Scalable architecture
+
 ## 👩‍💻 Developer
 **Kavi (Kavita Yadav)**  
 Full Stack Developer  
